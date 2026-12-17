@@ -69,6 +69,29 @@
 // }
 //
 // Task 4
+// while (true)
+// {
+//   Console.WriteLine(" - - - - - - - ");
+//   Console.WriteLine("For closing an app enter 'exit' ");
+//   Console.Write("command: ");
+//   string command = Console.ReadLine();
+//   if (command == "exit")
+//   {
+//     Console.WriteLine("You have closed an application");
+//     break;
+//   }
+//   else
+//   {
+//     Console.Write("Enter integer: ");
+//     var x = Convert.ToDecimal(Console.ReadLine());
+//     for (int i = 1; i <= 9; i++)
+//     {
+//       Console.WriteLine($"{x} * {i} = {x * i}");
+//     }
+//   }
+// }
+//
+// Task 5
 while (true)
 {
   Console.WriteLine(" - - - - - - - ");
@@ -83,10 +106,10 @@ while (true)
   else
   {
     Console.Write("Enter integer: ");
-    var x = Convert.ToDecimal(Console.ReadLine());
-    for (int i = 1; i <= 9; i++)
+    var n = Convert.ToDecimal(Console.ReadLine());
+    for (int i = 2; i < n; i += 2)
     {
-      Console.WriteLine($"{x} * {i} = {x * i}");
+      Console.WriteLine($"{i} * {i} = {i * i}");
     }
   }
 }
