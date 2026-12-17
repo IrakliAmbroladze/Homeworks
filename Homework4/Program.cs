@@ -19,8 +19,31 @@
 // }
 //
 // Task 2
-
-
+// while (true)
+// {
+//   Console.WriteLine(" - - - - - - - ");
+//   Console.WriteLine("For closing an app enter 'exit' ");
+//   Console.Write("Your input: ");
+//   string command = Console.ReadLine();
+//   if (command == "exit")
+//   {
+//     Console.WriteLine("You have closed an application");
+//     break;
+//   }
+//   else
+//   {
+//     Console.Write("X: ");
+//     var x = Convert.ToDecimal(Console.ReadLine());
+//     Console.Write("Y: ");
+//     var y = Convert.ToDecimal(Console.ReadLine());
+//     Console.WriteLine($"X + Y = {x + y}");
+//     Console.WriteLine((x > y) ? $"X - Y = {x - y}" : $"Y - X = {y - x}");
+//     Console.WriteLine($"X * Y = {x * y}");
+//     Console.WriteLine((x == 0 || y == 0) ? "Not Allowed To Divide By Zero" : (x > y) ? $"X / Y = {x / y}" : $"Y / X = {y / x}");
+//   }
+// }
+//
+// Task 3
 while (true)
 {
   Console.WriteLine(" - - - - - - - ");
@@ -38,9 +61,9 @@ while (true)
     var x = Convert.ToDecimal(Console.ReadLine());
     Console.Write("Y: ");
     var y = Convert.ToDecimal(Console.ReadLine());
-    Console.WriteLine($"X + Y = {x + y}");
-    Console.WriteLine((x > y) ? $"X - Y = {x - y}" : $"Y - X = {y - x}");
-    Console.WriteLine($"X * Y = {x * y}");
-    Console.WriteLine((x == 0 || y == 0) ? "Not Allowed To Divide By Zero" : (x > y) ? $"X / Y = {x / y}" : $"Y / X = {y / x}");
+    var temp = x;
+    x = y;
+    y = temp;
+    Console.WriteLine($"X: {x}, Y: {y}");
   }
 }
