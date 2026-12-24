@@ -36,9 +36,10 @@ else
 */
 
 // Task 2
+Dictionary<string, string> contacts = new Dictionary<string, string>();
 while (true)
 {
-  Console.WriteLine("Contact App");
+  Console.WriteLine("-- Contact App --");
   Console.WriteLine("1. Add contact");
   Console.WriteLine("2. Delete contact");
   Console.WriteLine("3. Update contact");
