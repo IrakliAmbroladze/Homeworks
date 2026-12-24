@@ -47,12 +47,20 @@ while (true)
   Console.WriteLine("5. Exit");
   Console.Write("Choose option: ");
   string? choice = Console.ReadLine();
-  contacts.Add("Irakli", "593555555");
   switch (choice)
   {
     case "1":
+      Console.Write("Enter name: ");
+      string name = Console.ReadLine() ?? "";
+      Console.Write("Enter phone: ");
+      string value = Console.ReadLine() ?? "";
+      contacts.Add(name, value);
+      Console.WriteLine($"Added contact: {name} {value}");
+      break;
+    case "2":
       Console.WriteLine("Added contact");
       break;
+
     case "4":
       Console.WriteLine("-- contacts --");
       foreach (var contact in contacts)
