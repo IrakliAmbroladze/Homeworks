@@ -52,13 +52,22 @@ while (true)
     case "1":
       Console.Write("Enter name: ");
       string name = Console.ReadLine() ?? "";
+      if (contacts.ContainsKey(name))
+      {
+        Console.WriteLine("Contact already exists ");
+        break;
+      }
       Console.Write("Enter phone: ");
       string value = Console.ReadLine() ?? "";
       contacts.Add(name, value);
-      Console.WriteLine($"Added contact: {name} {value}");
+      if (contacts.ContainsKey(name))
+      {
+        Console.WriteLine($"Added contact: name - {name}; phone - {contacts[name]}");
+      }
       break;
     case "2":
-      Console.WriteLine("Added contact");
+      Console.Write("Enter name to delete: ");
+      string name_to_delete = Console.ReadLine() ?? "";
       break;
 
     case "4":
