@@ -68,6 +68,16 @@ while (true)
     case "2":
       Console.Write("Enter name to delete: ");
       string name_to_delete = Console.ReadLine() ?? "";
+      if (string.IsNullOrWhiteSpace(name_to_delete))
+      {
+        Console.WriteLine("Input must not be empty.");
+        break;
+      }
+      if (!contacts.ContainsKey(name_to_delete))
+        Console.WriteLine($"In contacts '{name_to_delete}' does not exist");
+
+      if (contacts.Remove(name_to_delete, out string? deleted_value))
+        Console.WriteLine($"Deleted name - {name_to_delete}, phone- {deleted_value}");
       break;
 
     case "4":
