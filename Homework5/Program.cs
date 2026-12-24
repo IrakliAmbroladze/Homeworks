@@ -47,5 +47,12 @@ while (true)
   Console.WriteLine("5. Exit");
   Console.Write("Choose option: ");
   string? choice = Console.ReadLine();
-  if (choice == "5") break;
+  switch (choice)
+  {
+    case "1":
+      Console.WriteLine("Added contact");
+      break;
+    case "5":
+      return;
+  }
 }
