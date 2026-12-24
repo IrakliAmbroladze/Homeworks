@@ -60,9 +60,9 @@ while (true)
       Console.Write("Enter phone: ");
       string value = Console.ReadLine() ?? "";
       contacts.Add(name, value);
-      if (contacts.ContainsKey(name))
+      if (contacts.TryGetValue(name, out string? new_value))
       {
-        Console.WriteLine($"Added contact: name - {name}; phone - {contacts[name]}");
+        Console.WriteLine($"Added contact: name - {name}; phone - {new_value}");
       }
       break;
     case "2":
