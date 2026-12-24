@@ -39,4 +39,12 @@ else
 while (true)
 {
   Console.WriteLine("Contact App");
+  Console.WriteLine("1. Add contact");
+  Console.WriteLine("2. Delete contact");
+  Console.WriteLine("3. Update contact");
+  Console.WriteLine("4. Show contacts");
+  Console.WriteLine("5. Exit");
+  Console.Write("Choose option: ");
+  string? choice = Console.ReadLine();
+  if (choice == "5") break;
 }
