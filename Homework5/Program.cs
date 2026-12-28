@@ -35,7 +35,7 @@ else
 }
 */
 
-// Task 2
+/* Task 2
 Dictionary<string, string> contacts = new Dictionary<string, string>();
 while (true)
 {
@@ -110,4 +110,51 @@ while (true)
       Console.WriteLine("Exit program");
       return;
   }
-}
+}*/
+
+/* Task 3
+while (true)
+{
+  Console.Write("Enter array length: ");
+  if (int.TryParse(Console.ReadLine(), out int arrLength) && arrLength > 0)
+  {
+    int[] arr = new int[arrLength];
+    for (int i = 0; i < arrLength; i++)
+    {
+      Console.Write($"Enter number {i + 1} out of {arrLength}: ");
+      while (!int.TryParse(Console.ReadLine(), out arr[i]))
+        Console.Write("Invalid input. Enter a number: ");
+    }
+    var groups = arr.GroupBy(x => x);
+    foreach (var group in groups)
+    {
+      int count = group.Count();
+      int sum = group.Key * count;
+      Console.WriteLine(
+          $"{group.Key} appears {count} times sum {sum}"
+      );
+    }
+  }
+}*/
+/*Task 4*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
