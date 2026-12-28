@@ -79,7 +79,25 @@ while (true)
       if (contacts.Remove(name_to_delete, out string? deleted_value))
         Console.WriteLine($"Deleted name - {name_to_delete}, phone- {deleted_value}");
       break;
-
+    case "3":
+      Console.Write("Enter name to update: ");
+      string name_to_update = Console.ReadLine() ?? "";
+      if (string.IsNullOrWhiteSpace(name_to_update))
+      {
+        Console.WriteLine("Input must not be empty.");
+        break;
+      }
+      if (!contacts.ContainsKey(name_to_update))
+      {
+        Console.WriteLine($"In contacts '{name_to_update}' does not exist");
+        break;
+      }
+      Console.WriteLine($"Enter new phone number for {name_to_update}");
+      string newValue = Console.ReadLine() ?? "";
+      contacts.Remove(name_to_update);
+      contacts.Add(name_to_update, newValue);
+      Console.WriteLine($"Updated name - {name_to_update}; phone - {contacts[name_to_update]}");
+      break;
     case "4":
       Console.WriteLine("-- contacts --");
       foreach (var contact in contacts)
@@ -89,6 +107,7 @@ while (true)
       Console.WriteLine("-------");
       break;
     case "5":
+      Console.WriteLine("Exit program");
       return;
   }
 }
