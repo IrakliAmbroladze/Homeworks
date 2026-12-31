@@ -137,12 +137,13 @@ while (true)
   }
 }*/
 /*Task 4*/
-var results = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+var results = new int[] { 1, 5, 3, 2, 9, 6, 7, 8, 4, 10 };
 Console.Write("Enter number of last scores: ");
 var input = Console.ReadLine();
 if (int.TryParse(input, out int lastScores))
 {
-  Console.WriteLine($"thats it {lastScores}");
+  var result = results.TakeLast(lastScores);
+  Console.WriteLine(String.Join(", ", result));
 }
 
 
