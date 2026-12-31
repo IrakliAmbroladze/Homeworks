@@ -142,7 +142,7 @@ Console.Write("Enter number of last scores: ");
 var input = Console.ReadLine();
 if (int.TryParse(input, out int lastScores))
 {
-  var result = results.TakeLast(lastScores);
+  var result = results.OrderBy(x => x).TakeLast(lastScores);
   Console.WriteLine(String.Join(", ", result));
 }
 
