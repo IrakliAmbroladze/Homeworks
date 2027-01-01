@@ -18,12 +18,17 @@ Console.WriteLine(difference);
 
 /*Task 2*/
 var Jackpot = new int[] { 1, 2, 3, 4 };
-var user_inputs = new List<int>();
 
 while (true)
 {
   Console.Write("Enter your numbers with spaces: ");
   var inputs = Console.ReadLine();
+  List<int>? user_inputs = transform_inputs_into_list(inputs);
+  if (user_inputs is null)
+  {
+    Console.WriteLine("Please provide appropriate inputs\n");
+    continue;
+  }
   if (got_jackpot(Jackpot, user_inputs))
   {
     break;
@@ -44,4 +49,9 @@ static bool got_jackpot(int[] Jackpot, List<int> user_inputs)
   {
     return true;
   }
+}
+
+static List<int>? transform_inputs_into_list(string input)
+{
+  return null;
 }
