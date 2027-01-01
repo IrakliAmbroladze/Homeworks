@@ -22,15 +22,26 @@ var user_inputs = new List<int>();
 
 while (true)
 {
-  Console.WriteLine("Plese enter your numbers with spaces");
+  Console.Write("Enter your numbers with spaces: ");
   var inputs = Console.ReadLine();
   if (got_jackpot(Jackpot, user_inputs))
   {
     break;
   }
+  else
+  {
+    Console.WriteLine("Missed. Please try again!\n");
+  }
 }
 
 static bool got_jackpot(int[] Jackpot, List<int> user_inputs)
 {
-  return Jackpot.Length == user_inputs.Count;
+  if (Jackpot.Length != user_inputs.Count)
+  {
+    return false;
+  }
+  else
+  {
+    return true;
+  }
 }
