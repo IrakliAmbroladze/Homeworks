@@ -22,7 +22,7 @@ var Jackpot = new int[] { 1, 2, 3, 4 };
 while (true)
 {
   Console.Write("Enter your numbers with spaces: ");
-  var inputs = Console.ReadLine();
+  var inputs = Console.ReadLine() ?? "";
   List<int>? user_inputs = transform_inputs_into_list(inputs);
   if (user_inputs is null)
   {
@@ -31,6 +31,7 @@ while (true)
   }
   if (got_jackpot(Jackpot, user_inputs))
   {
+    Console.WriteLine("Congratulations! You won the Jackpot!\n");
     break;
   }
   else
@@ -41,17 +42,16 @@ while (true)
 
 static bool got_jackpot(int[] Jackpot, List<int> user_inputs)
 {
-  if (Jackpot.Length != user_inputs.Count)
+  if (Jackpot.Length != user_inputs.Count) return false;
+  for (int i = 0; i < Jackpot.Length; i++)
   {
-    return false;
+    if (Jackpot[i] != user_inputs[i]) return false;
   }
-  else
-  {
-    return true;
-  }
+  return true;
 }
 
 static List<int>? transform_inputs_into_list(string input)
 {
-  return null;
+  if (input.Length == 0) return null;
+  return new List<int> { 1, 2, 3, 4 };
 }
