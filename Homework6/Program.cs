@@ -19,10 +19,18 @@ Console.WriteLine(difference);
 /*Task 2*/
 var Jackpot = new int[] { 1, 2, 3, 4 };
 var user_inputs = new List<int>();
+
 while (true)
 {
+  Console.WriteLine("Plese enter your numbers with spaces");
+  var inputs = Console.ReadLine();
+  if (got_jackpot(Jackpot, user_inputs))
+  {
+    break;
+  }
+}
 
-  Console.WriteLine("please enter you numbers with spaces");
-  var input = Console.ReadLine();
-  Console.WriteLine(input);
+static bool got_jackpot(int[] Jackpot, List<int> user_inputs)
+{
+  return Jackpot.Length == user_inputs.Count;
 }
