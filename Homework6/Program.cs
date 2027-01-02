@@ -129,7 +129,7 @@ static void display_result(int[]? data)
   var lost = data[2];
   Console.WriteLine($"Total score for win - {win}, draw - {draw} and loses - {lost} is {win * 3 + draw * 1 + lost * 0}");
 }*/
-/*Task 4*/
+/*Task 4
 while (true)
 {
   int[]? worked_hours = gather_worked_hours();
@@ -196,4 +196,85 @@ static double get_day_salary(int val, int index)
   if (index > 4) return val * weekends_salary;
   if (val <= 8) return val * standard_salary;
   return 8 * standard_salary + (val - 8) * (standard_salary + overtime_salary);
+}*/
+
+/*Task 5*/
+
+while (true)
+{
+  List<double>? distances = gather_distances();
+  double? longest = calculate_longest(distances);
+  if (longest is null)
+  {
+    warning_message();
+    continue;
+  }
+  Console.WriteLine($"The longest improvment days is: {longest}");
+}
+
+static List<double>? gather_distances()
+{
+  Console.WriteLine("\nPlease enter all distances seperated: ");
+  string input = Console.ReadLine()?.Trim() ?? "";
+  List<double> distances = new List<double>();
+  string[] input_arr = input.Split(" ");
+  if (is_all_nonnegative_double(input_arr))
+  {
+    for (int i = 0; i < input_arr.Length; i++)
+    {
+      distances.Add(double.Parse(input_arr[i]));
+    }
+    return distances;
+  }
+  else
+  {
+    return null;
+  }
+}
+
+static bool is_all_nonnegative_double(string[] input)
+{
+  foreach (string value in input)
+  {
+    if (!double.TryParse(value, out double number) || number < 0) return false;
+  }
+  return true;
+}
+static void warning_message()
+{
+  Console.WriteLine("input must be nonnegative double numbers");
+}
+static double? calculate_longest(List<double>? distances)
+{
+  if (distances is null) return null;
+  double longest = 0;
+  List<int>? consecutive_days = get_consecutive_days(distances);
+  if (consecutive_days is null) return null;
+  longest = consecutive_days.Max();
+  return longest;
+}
+
+static List<int>? get_consecutive_days(List<double>? distances)
+{
+  int counter = 0;
+  if (distances is null) return null;
+  List<int> consecutive_days = new List<int>();
+  for (int i = 1; i < distances.Count; i++)
+  {
+    if (distances[i] > distances[i - 1])
+    {
+      counter++;
+      if (i == distances.Count - 1)
+      {
+        consecutive_days.Add(counter);
+      }
+    }
+    else
+    {
+      consecutive_days.Add(counter);
+      counter = 0;
+    }
+  }
+  Console.WriteLine($"{String.Join(", ", consecutive_days)}");
+  return consecutive_days;
 }
