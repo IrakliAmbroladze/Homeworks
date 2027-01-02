@@ -63,7 +63,7 @@ static List<int>? transform_inputs_into_list(string input)
   return user_inputs;
 }
 */
-/*Task 3*/
+/*Task 3
 int[]? data = collect_data();
 display_result(data);
 
@@ -128,4 +128,19 @@ static void display_result(int[]? data)
   var draw = data[1];
   var lost = data[2];
   Console.WriteLine($"Total score for win - {win}, draw - {draw} and loses - {lost} is {win * 3 + draw * 1 + lost * 0}");
+}*/
+/*Task 4*/
+
+int[]? worked_hours = gather_worked_hours();
+double salary = calculate_salary(worked_hours);
+Console.WriteLine($"Total salary is: {salary}");
+
+static int[] gather_worked_hours()
+{
+  return new int[] { 8, 8, 8, 8, 8, 0, 0 };
+}
+
+static double calculate_salary(int[] hours)
+{
+  return 2.5;
 }
