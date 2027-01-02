@@ -143,22 +143,45 @@ while (true)
     Console.WriteLine("Please provide appropriate data");
   }
 
-  static int[]? gather_worked_hours()
-  {
-    Console.WriteLine("\nPlease enter worked hour for seven days. input must be space seperated: ");
-    string input = Console.ReadLine() ?? "";
-    int[] worked_hours = new int[7];
-    var input_arr = input.Split(" ");
-    if (input_arr.Length != 7)
-    {
-      Console.WriteLine("input must be seven non negative integer");
-      return null;
-    }
-    return new int[] { 8, 8, 8, 8, 8, 0, 0 };
-  }
+}
 
-  static double? calculate_salary(int[] hours)
+static double? calculate_salary(int[]? hours)
+{
+  return 24.5;
+}
+
+static int[]? gather_worked_hours()
+{
+  Console.WriteLine("\nPlease enter worked hour for seven days. input must be space seperated: ");
+  string input = Console.ReadLine() ?? "";
+  int[] worked_hours = new int[7];
+  string[] input_arr = input.Split(" ");
+  if (input_arr.Length != 7)
   {
+    warning_message();
     return null;
   }
+  if (is_all_positive_integer(input_arr))
+  {
+    return new int[] { 8, 8, 8, 8, 8, 0, 0 };
+  }
+  else
+  {
+    warning_message();
+    return null;
+  }
+}
+
+static bool is_all_positive_integer(string[] input)
+{
+  foreach (string value in input)
+  {
+    if (!int.TryParse(value, out int number) || number < 0) return false;
+  }
+  return true;
+}
+
+static void warning_message()
+{
+  Console.WriteLine("input must be seven nonnegative integer");
 }
