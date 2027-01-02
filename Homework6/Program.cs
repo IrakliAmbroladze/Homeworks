@@ -198,7 +198,7 @@ static double get_day_salary(int val, int index)
   return 8 * standard_salary + (val - 8) * (standard_salary + overtime_salary);
 }*/
 
-/*Task 5*/
+/*Task 5
 
 while (true)
 {
@@ -277,4 +277,23 @@ static List<int>? get_consecutive_days(List<double>? distances)
   }
   Console.WriteLine($"{String.Join(", ", consecutive_days)}");
   return consecutive_days;
+}*/
+/*Task 6*/
+while (true)
+{
+  string[] data = new string[4] { "Hello", "World", "Programming", "communication" };
+  Console.Write("Please enter the length of words: ");
+  if (int.TryParse(Console.ReadLine(), out int input) && input > 0)
+  {
+    string[] result = data.Where(word => word.Length == input).ToArray();
+    if (result.Length == 0)
+    {
+      Console.WriteLine("No elements found\n"); continue;
+    }
+    Console.WriteLine($"Words with length {input} are: {string.Join(", ", result)}\n");
+  }
+  else
+  {
+    Console.WriteLine("Please enter positive integer\n");
+  }
 }
