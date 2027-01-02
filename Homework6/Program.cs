@@ -16,7 +16,7 @@ Console.WriteLine(difference);
  * we need 'a^2-b^2' = (a-b)*(a+b) = b^2 = 2*r^2
  * */
 
-/*Task 2*/
+/*Task 2
 var Jackpot = new int[] { 1, 2, 3, 4 };
 
 while (true)
@@ -61,4 +61,22 @@ static List<int>? transform_inputs_into_list(string input)
     user_inputs.Add(number);
   }
   return user_inputs;
+}
+*/
+/*Task 3*/
+int[]? data = collect_data();
+display_result(data);
+
+static int[]? collect_data()
+{
+  return new int[3] { 5, 2, 4 };
+}
+
+static void display_result(int[]? data)
+{
+  if (data == null)
+  {
+    Console.WriteLine("Please provide appropriate data");
+    return;
+  }
 }
