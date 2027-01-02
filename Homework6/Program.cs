@@ -134,40 +134,37 @@ while (true)
 {
   int[]? worked_hours = gather_worked_hours();
   double? salary = calculate_salary(worked_hours);
-  if (salary != null)
+  if (salary is null)
   {
-    Console.WriteLine($"Total salary is: {salary}");
+    warning_message();
+    continue;
   }
-  else
-  {
-    Console.WriteLine("Please provide appropriate data");
-  }
-
+  Console.WriteLine($"Total salary is: {salary}");
 }
 
 static double? calculate_salary(int[]? hours)
 {
+  if (hours is null) return null;
   return 24.5;
 }
 
 static int[]? gather_worked_hours()
 {
   Console.WriteLine("\nPlease enter worked hour for seven days. input must be space seperated: ");
-  string input = Console.ReadLine() ?? "";
+  string input = Console.ReadLine()?.Trim() ?? "";
   int[] worked_hours = new int[7];
   string[] input_arr = input.Split(" ");
-  if (input_arr.Length != 7)
-  {
-    warning_message();
-    return null;
-  }
+  if (input_arr.Length != 7) return null;
   if (is_all_positive_integer(input_arr))
   {
-    return new int[] { 8, 8, 8, 8, 8, 0, 0 };
+    for (int i = 0; i < input_arr.Length; i++)
+    {
+      worked_hours[i] = int.Parse(input_arr[i]);
+    }
+    return worked_hours;
   }
   else
   {
-    warning_message();
     return null;
   }
 }
