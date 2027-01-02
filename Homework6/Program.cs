@@ -69,7 +69,15 @@ display_result(data);
 
 static int[]? collect_data()
 {
-  return new int[3] { 5, 2, 4 };
+  int[] data = new int[3];
+  Console.Write("Enter number of wins: ");
+  data[0] = int.Parse(Console.ReadLine() ?? "");
+  Console.Write("Enter number of draws: ");
+  data[1] = int.Parse(Console.ReadLine() ?? "");
+  Console.Write("Enter number of loses: ");
+  data[2] = int.Parse(Console.ReadLine() ?? "");
+
+  return data;
 }
 
 static void display_result(int[]? data)
