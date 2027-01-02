@@ -70,13 +70,45 @@ display_result(data);
 static int[]? collect_data()
 {
   int[] data = new int[3];
-  Console.Write("Enter number of wins: ");
-  data[0] = int.Parse(Console.ReadLine() ?? "");
-  Console.Write("Enter number of draws: ");
-  data[1] = int.Parse(Console.ReadLine() ?? "");
-  Console.Write("Enter number of loses: ");
-  data[2] = int.Parse(Console.ReadLine() ?? "");
-
+  while (true)
+  {
+    Console.Write("Enter number of wins: ");
+    if (int.TryParse(Console.ReadLine(), out int number) && number >= 0)
+    {
+      data[0] = number;
+      break;
+    }
+    else
+    {
+      Console.WriteLine("input must be non negative integer");
+    }
+  }
+  while (true)
+  {
+    Console.Write("Enter number of draws: ");
+    if (int.TryParse(Console.ReadLine(), out int number) && number >= 0)
+    {
+      data[1] = number;
+      break;
+    }
+    else
+    {
+      Console.WriteLine("input must be non negative integer");
+    }
+  }
+  while (true)
+  {
+    Console.Write("Enter number of loses: ");
+    if (int.TryParse(Console.ReadLine(), out int number) && number >= 0)
+    {
+      data[2] = number;
+      break;
+    }
+    else
+    {
+      Console.WriteLine("input must be non negative integer");
+    }
+  }
   return data;
 }
 
@@ -95,5 +127,5 @@ static void display_result(int[]? data)
   var win = data[0];
   var draw = data[1];
   var lost = data[2];
-  Console.WriteLine($"Total score is {win * 3 + draw * 1 + lost * 0}");
+  Console.WriteLine($"Total score for win - {win}, draw - {draw} and loses - {lost} is {win * 3 + draw * 1 + lost * 0}");
 }
