@@ -53,5 +53,12 @@ static bool got_jackpot(int[] Jackpot, List<int> user_inputs)
 static List<int>? transform_inputs_into_list(string input)
 {
   if (input.Length == 0) return null;
-  return new List<int> { 1, 2, 3, 4 };
+  var inputs_arr = input.Split(" ");
+  var user_inputs = new List<int>();
+  foreach (string val in inputs_arr)
+  {
+    if (!int.TryParse(val, out int number)) return null;
+    user_inputs.Add(number);
+  }
+  return user_inputs;
 }
