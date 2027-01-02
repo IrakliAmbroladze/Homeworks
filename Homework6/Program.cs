@@ -145,7 +145,12 @@ while (true)
 static double? calculate_salary(int[]? hours)
 {
   if (hours is null) return null;
-  return 24.5;
+  double salary = 0;
+  for (int i = 0; i < hours.Length; i++)
+  {
+    salary += get_day_salary(hours[i], i);
+  }
+  return salary;
 }
 
 static int[]? gather_worked_hours()
@@ -181,4 +186,14 @@ static bool is_all_positive_integer(string[] input)
 static void warning_message()
 {
   Console.WriteLine("input must be seven nonnegative integer");
+}
+
+static double get_day_salary(int val, int index)
+{
+  double standard_salary = 10.0;
+  double overtime_salary = 5.0;
+  double weekends_salary = standard_salary * 2;
+  if (index > 4) return val * weekends_salary;
+  if (val <= 8) return val * standard_salary;
+  return 8 * standard_salary + (val - 8) * (standard_salary + overtime_salary);
 }
