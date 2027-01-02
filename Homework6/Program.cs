@@ -143,10 +143,17 @@ while (true)
     Console.WriteLine("Please provide appropriate data");
   }
 
-  static int[] gather_worked_hours()
+  static int[]? gather_worked_hours()
   {
     Console.WriteLine("\nPlease enter worked hour for seven days. input must be space seperated: ");
     string input = Console.ReadLine() ?? "";
+    int[] worked_hours = new int[7];
+    var input_arr = input.Split(" ");
+    if (input_arr.Length != 7)
+    {
+      Console.WriteLine("input must be seven non negative integer");
+      return null;
+    }
     return new int[] { 8, 8, 8, 8, 8, 0, 0 };
   }
 
