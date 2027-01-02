@@ -79,4 +79,13 @@ static void display_result(int[]? data)
     Console.WriteLine("Please provide appropriate data");
     return;
   }
+  if (data.Length != 3)
+  {
+    Console.WriteLine("data must contain just three numbers");
+    return;
+  }
+  var win = data[0];
+  var draw = data[1];
+  var lost = data[2];
+  Console.WriteLine($"Total score is {win * 3 + draw * 1 + lost * 0}");
 }
