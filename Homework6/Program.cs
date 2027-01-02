@@ -130,17 +130,28 @@ static void display_result(int[]? data)
   Console.WriteLine($"Total score for win - {win}, draw - {draw} and loses - {lost} is {win * 3 + draw * 1 + lost * 0}");
 }*/
 /*Task 4*/
-
-int[]? worked_hours = gather_worked_hours();
-double salary = calculate_salary(worked_hours);
-Console.WriteLine($"Total salary is: {salary}");
-
-static int[] gather_worked_hours()
+while (true)
 {
-  return new int[] { 8, 8, 8, 8, 8, 0, 0 };
-}
+  int[]? worked_hours = gather_worked_hours();
+  double? salary = calculate_salary(worked_hours);
+  if (salary != null)
+  {
+    Console.WriteLine($"Total salary is: {salary}");
+  }
+  else
+  {
+    Console.WriteLine("Please provide appropriate data");
+  }
 
-static double calculate_salary(int[] hours)
-{
-  return 2.5;
+  static int[] gather_worked_hours()
+  {
+    Console.WriteLine("\nPlease enter worked hour for seven days. input must be space seperated: ");
+    string input = Console.ReadLine() ?? "";
+    return new int[] { 8, 8, 8, 8, 8, 0, 0 };
+  }
+
+  static double? calculate_salary(int[] hours)
+  {
+    return null;
+  }
 }
